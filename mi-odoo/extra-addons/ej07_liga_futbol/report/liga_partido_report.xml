@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_partido_view">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h2>Partido</h2>
+                        <p>
+                            Jornada:
+                            <span t-field="doc.jornada" />
+                        </p>
+                        <p>
+                            Equipo local:
+                            <span t-field="doc.equipo_casa" />
+                        </p>
+                        <p>
+                            Equipo visitante:
+                            <span t-field="doc.equipo_fuera" />
+                        </p>
+                        <p>
+                            Resultado:
+                            <span t-field="doc.goles_casa" /> - <span t-field="doc.goles_fuera" />
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="report_partido" model="ir.actions.report">
+        <field name="name">Informe de partido</field>
+        <field name="model">liga.partido</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ej07_liga_futbol.report_partido_view</field>
+        <field name="report_file">ej07_liga_futbol.report_partido_view</field>
+        <field name="binding_model_id" ref="model_liga_partido"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

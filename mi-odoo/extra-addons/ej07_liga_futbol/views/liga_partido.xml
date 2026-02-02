@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id='liga_partido_action' model='ir.actions.act_window'>
+        <field name="name">Partidos de la liga</field>
+        <!-- Indicamos vistas para este modelo (categoria) -->
+        <field name="res_model">liga.partido</field>
+        <!-- Indicamos que este modelo se puede ver en kanban, tree y form -->
+        <field name="view_mode">kanban,tree,form,graph</field>
+    </record>
+
+    <menuitem name="Partidos de la liga" id="liga_partido_menu" parent="liga_base_menu" action="liga_partido_action" sequence="30" />
+
+    <!-- VISTA DE FORMULARIO -->
+    <record id="liga_partido_view_form" model="ir.ui.view">
+        <field name="name">Formulario Partidos</field>
+        <field name="model">liga.partido</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_add_2_local" type="object" string="+2 Local" class="oe_highlight"/>
+                    <button name="action_add_2_visitante" type="object" string="+2 Visitante" class="oe_highlight"/>
+                </header>
+                <group>
+                    <group>
+                        <field name="equipo_casa" />
+                        <field name="goles_casa" />
+                    </group>
+
+                    <group>
+                        <field name="equipo_fuera" />
+                        <field name="goles_fuera" />
+                    </group>
+
+                </group>
+                <group>
+                    <field name="jornada" />
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Tree -->
+    <record id="liga_partido_view_tree" model="ir.ui.view">
+        <field name="name">Lista de partidos de la liga</field>
+        <field name="model">liga.partido</field>
+        <field name="arch" type="xml">
+            <tree>
+                <!-- Indicamos que atributos usaremos al hacer la vista Tree -->
+                <field name="equipo_casa" />
+                <field name="goles_casa" />
+                <field name="equipo_fuera" />
+                <field name="goles_fuera" />
+                <field name="jornada" />
+
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- Vista Kanban -->
+    <record id="liga_partido_view_kanban" model="ir.ui.view">
+        <field name="name">Lista de partidos de la liga</field>
+        <field name="model">liga.partido</field>
+        <field name="arch" type="xml">
+            <!-- Agrupamos por el atributo "parent_id"-->
+            <kanban>
+                <!-- Indicamos que atributos usaremos al hacer la vista Kanban -->
+
+                <field name="equipo_casa" />
+                <field name="goles_casa" />
+                <field name="equipo_fuera" />
+                <field name="goles_fuera" />
+                <field name="jornada" />
+
+                <!-- Plantilla QWeb para indicar como es la tarjeta Kanban-->
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="oe_kanban_card">
+                                    <div class="text-muted">
+                                        <b>
+                                            <p>- Resultado -</p>
+                                        </b>
+                                    </div>
+                                    <div >
+                                        <field name="equipo_casa" /> :
+                                        <field name="goles_casa" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <field name="equipo_fuera" /> :
+                                    <field name="goles_fuera" />
+                                </div>
+                                <div>
+                                    Jornada: <field name="jornada" />
+                                </div>
+                            </div>
+                        
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="liga_partido_view_graph">
+        <field name="name">Goles locales por equipo</field>
+        <field name="model">liga.partido</field>
+        <field name="type">graph</field>
+        <field name="arch" type="xml">
+            <graph string="Goles locales por equipo">
+                <field name="equipo_casa" type="row"/>
+                <field name="goles_casa" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+</odoo>
